@@ -131,9 +131,9 @@ export default function AllJobsPage () {
       <div className='bg-white border border-gray-100 rounded-xl p-5 sm:p-7 mb-6 shadow-sm'>
         {/* Heading */}
         <div className='mb-5'>
-          <p className='text-red-600 font-bold text-xs sm:text-sm tracking-wider'>
+          {/* <p className='text-red-600 font-bold text-xs sm:text-sm tracking-wider'>
             FEATURED JOBS
-          </p>
+          </p> */}
 
           <h2 className='text-2xl sm:text-3xl font-bold text-gray-900 mt-1'>
             Find Your <span className='text-red-600'>Dream Job</span>
@@ -146,8 +146,8 @@ export default function AllJobsPage () {
         </div>
 
         {/* Search Filters */}
-        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_auto] gap-3'>
-          <div className='relative'>
+        <div className='flex flex-wrap  gap-3 w-full justify-between'>
+          <div className='relative w-full sm:w-[70%] md:w-[60%]'>
             <span className='absolute left-3 top-1/2 -translate-y-1/2 text-gray-400'>
               <i className='fas fa-search'></i>
             </span>
@@ -156,11 +156,11 @@ export default function AllJobsPage () {
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder='Job title, skills or company...'
-              className='w-full border border-gray-400 rounded-lg pl-3 sm:pl-10 pr-3 sm:py-3 py-2 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100'
+              className='w-full  border border-gray-400 rounded-lg pl-3 sm:pl-10 pr-3 sm:py-3 py-2 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100'
             />
           </div>
 
-          <div className='relative'>
+          {/* <div className='relative'>
             <span className='absolute left-3 top-1/2 -translate-y-1/2 text-gray-400'>
               <i className='fas fa-map-marker-alt'></i>
             </span>
@@ -171,7 +171,7 @@ export default function AllJobsPage () {
               placeholder='City or location'
               className='w-full border border-gray-400 rounded-lg pl-3 sm:pl-10 pr-3 sm:py-3 py-2 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100'
             />
-          </div>
+          </div> */}
 
           <button
             onClick={() => {

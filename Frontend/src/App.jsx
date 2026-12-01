@@ -20,7 +20,8 @@ function App () {
       <Toaster position='top-right' />
       <Routes>
         <Route path='/' element={<MainLayout />}>
-          <Route index element={<Webpage />} />
+          {/* <Route index element={<Webpage />} /> */}
+          <Route index element={<AllJobsPage />} />
           <Route path='/add-jobs' element={<AddJob />} />
           <Route path='/my-jobs' element={<MyJob />} />
           <Route path='/job-posted' element={<PostedJob/>} />
