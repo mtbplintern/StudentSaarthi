@@ -267,7 +267,7 @@ export default function AddJob ({ dbjobdata, accessfor }) {
           </p>
 
           <div className='flex flex-col sm:flex-row sm:items-center gap-5'>
-            <div className='w-16 h-16 sm:w-18 sm:h-18 flex items-center justify-center bg-red-600 text-white rounded-2xl shadow-xl shadow-red-200'>
+            <div className='hidden sm:flex w-16 h-16 sm:w-18 sm:h-18   items-center justify-center bg-red-600 text-white rounded-2xl shadow-xl shadow-red-200'>
               <Briefcase size={34} />
             </div>
 
@@ -281,14 +281,14 @@ export default function AddJob ({ dbjobdata, accessfor }) {
                 <span className='text-red-600'>Job</span>
               </h1>
 
-              <p className='text-gray-500 mt-3 text-sm sm:text-base max-w-xl'>
+              {/* <p className='text-gray-500 mt-3 text-sm sm:text-base max-w-xl'>
                 Find talented professionals and build your dream team. Share
                 your opportunity with thousands of job seekers.
-              </p>
+              </p> */}
             </div>
           </div>
 
-          <div className='flex flex-wrap gap-5 mt-6 text-sm text-gray-600'>
+          {/* <div className='flex flex-wrap gap-5 mt-6 text-sm text-gray-600'>
             <div className='flex items-center gap-2'>
               <CheckCircle size={17} className='text-red-600' />
               Easy Job Posting
@@ -301,7 +301,7 @@ export default function AddJob ({ dbjobdata, accessfor }) {
               <CheckCircle size={17} className='text-red-600' />
               Quick Application Process
             </div>
-          </div>
+          </div> */}
         </div>
       </section>
 

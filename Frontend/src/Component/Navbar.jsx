@@ -89,10 +89,9 @@ export default function Navbar () {
   }, [location.pathname])
 
   const navItems = [
-    
     ...(Userdata?.role?.toLowerCase() === 'recruiter'
-    ? [
-        // { name: 'Home', path: '/' },
+      ? [
+          // { name: 'Home', path: '/' },
           { name: 'My Jobs', path: '/my-jobs' },
           { name: 'Post a Job', path: '/add-jobs' }
         ]
@@ -105,7 +104,6 @@ export default function Navbar () {
     navigate(path)
     setMenuOpen(false)
   }
-  
 
   const InstallApp = async () => {
     if (!installPrompt) {
@@ -166,35 +164,36 @@ export default function Navbar () {
 
           {/* Right Section */}
           <div className='flex items-center gap-3'>
-            {Login && (
-              <button
-                onClick={() => handleNavigate('/profile')}
-                className='flex items-center gap-2 sm:gap-3 border border-gray-200 hover:border-red-300 bg-white rounded-xl px-2 sm:px-3 py-1.5 transition'
-              >
-                <div className='w-9 h-9 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-lg'>
-                  {Userdata?.name?.charAt(0)?.toUpperCase() || 'U'}
-                </div>
+            {
+              Login && (
+                <button
+                  onClick={() => handleNavigate('/profile')}
+                  className='flex items-center gap-2 sm:gap-3 border border-gray-200 hover:border-red-300 bg-white rounded-xl px-2 sm:px-3 py-1.5 transition'
+                >
+                  <div className='w-9 h-9 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-lg'>
+                    {Userdata?.name?.charAt(0)?.toUpperCase() || 'U'}
+                  </div>
 
-                <div className='hidden sm:block text-left'>
-                  <p className='text-sm font-bold text-gray-800 max-w-28 truncate'>
-                    {Userdata?.name}
-                  </p>
-                  <p className='text-xs text-gray-400 capitalize'>
-                    {Userdata?.role}
-                  </p>
-                </div>
-              </button>
-            ) 
-            //  (
-            //   <button
-            //     onClick={() => handleNavigate('/login')}
-            //     className='bg-red-600 hover:bg-red-700 active:scale-95 text-white px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold shadow-md shadow-red-100 transition-all'
-            //   >
-            //     Login
-            //   </button>
-            // )
+                  <div className='hidden sm:block text-left'>
+                    <p className='text-sm font-bold text-gray-800 max-w-28 truncate'>
+                      {Userdata?.name}
+                    </p>
+                    <p className='text-xs text-gray-400 capitalize'>
+                      {Userdata?.role}
+                    </p>
+                  </div>
+                </button>
+              )
+              //  (
+              //   <button
+              //     onClick={() => handleNavigate('/login')}
+              //     className='bg-red-600 hover:bg-red-700 active:scale-95 text-white px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold shadow-md shadow-red-100 transition-all'
+              //   >
+              //     Login
+              //   </button>
+              // )
             }
-            {!isInstalled && (
+            {/* {!isInstalled && (
               <button
                 onClick={InstallApp}
                 title='Install App'
@@ -203,45 +202,58 @@ export default function Navbar () {
                 <Download size={20} />
                 <span className='hidden lg:inline'>Install App</span>
               </button>
-            )}
+            )} */}
 
+            {!Login ? (
+              !isInstalled && (
+                <button
+                  onClick={InstallApp}
+                  title='Install App'
+                  className='flex  items-center gap-2 rounded-full bg-linear-to-r from-red-600 to-rose-500 px-3 py-2 text-xs font-semibold text-white shadow-md transition hover:scale-105 active:scale-95 sm:px-4 sm:text-sm'
+                >
+                  <Download size={20} />
+                 Install <span className='hidden lg:inline'>  App</span>
+                </button>
+              )
+            ) : (
+              <button
+                onClick={() => setMenuOpen(!MenuOpen)}
+                className='md:hidden w-10 h-10 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 transition'
+                aria-label='Toggle navigation menu'
+                aria-expanded={MenuOpen}
+              >
+                {MenuOpen ? (
+                  <svg
+                    className='w-6 h-6 text-gray-800'
+                    fill='none'
+                    stroke='currentColor'
+                    viewBox='0 0 24 24'
+                  >
+                    <path
+                      strokeLinecap='round'
+                      strokeLinejoin='round'
+                      strokeWidth='2'
+                      d='M6 18L18 6M6 6l12 12'
+                    />
+                  </svg>
+                ) : (
+                  <svg
+                    className='w-6 h-6 text-gray-800'
+                    fill='none'
+                    stroke='currentColor'
+                    viewBox='0 0 24 24'
+                  >
+                    <path
+                      strokeLinecap='round'
+                      strokeLinejoin='round'
+                      strokeWidth='2'
+                      d='M4 6h16M4 12h16M4 18h16'
+                    />
+                  </svg>
+                )}
+              </button>
+            )}
             {/* Mobile Menu Button */}
-            <button
-              onClick={() => setMenuOpen(!MenuOpen)}
-              className='md:hidden w-10 h-10 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 transition'
-              aria-label='Toggle navigation menu'
-              aria-expanded={MenuOpen}
-            >
-              {MenuOpen ? (
-                <svg
-                  className='w-6 h-6 text-gray-800'
-                  fill='none'
-                  stroke='currentColor'
-                  viewBox='0 0 24 24'
-                >
-                  <path
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth='2'
-                    d='M6 18L18 6M6 6l12 12'
-                  />
-                </svg>
-              ) : (
-                <svg
-                  className='w-6 h-6 text-gray-800'
-                  fill='none'
-                  stroke='currentColor'
-                  viewBox='0 0 24 24'
-                >
-                  <path
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth='2'
-                    d='M4 6h16M4 12h16M4 18h16'
-                  />
-                </svg>
-              )}
-            </button>
           </div>
         </div>
 
@@ -267,7 +279,7 @@ export default function Navbar () {
                 <span className='text-lg'>›</span>
               </button>
             ))}
-            {!isInstalled && (
+            {/* {!isInstalled && (
               <button
                 onClick={InstallApp}
                 title='Install App'
@@ -276,9 +288,9 @@ export default function Navbar () {
                 <Download size={20} />
                 <span>Install App</span>
               </button>
-            )}
+            )} */}
 
-            {Login && (
+            {/* {Login && (
               <div className='border-t border-gray-200 mt-2 pt-3 px-4'>
                 <p className='text-xs text-gray-400 font-semibold uppercase tracking-wider'>
                   Logged in as
@@ -287,7 +299,7 @@ export default function Navbar () {
                   {Userdata?.name}
                 </p>
               </div>
-            )}
+            )} */}
           </div>
         </div>
       </div>
