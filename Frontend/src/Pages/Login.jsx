@@ -30,7 +30,7 @@ export default function Login () {
       })
 
       if (request.data.success) {
-        navigate('/')
+        navigate('/my-jobs')
         setLoading(false)
 
         setPassword('')

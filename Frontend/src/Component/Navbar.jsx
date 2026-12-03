@@ -89,10 +89,10 @@ export default function Navbar () {
   }, [location.pathname])
 
   const navItems = [
-    { name: 'Home', path: '/' },
-
+    
     ...(Userdata?.role?.toLowerCase() === 'recruiter'
-      ? [
+    ? [
+        // { name: 'Home', path: '/' },
           { name: 'My Jobs', path: '/my-jobs' },
           { name: 'Post a Job', path: '/add-jobs' }
         ]
@@ -166,7 +166,7 @@ export default function Navbar () {
 
           {/* Right Section */}
           <div className='flex items-center gap-3'>
-            {Login ? (
+            {Login && (
               <button
                 onClick={() => handleNavigate('/profile')}
                 className='flex items-center gap-2 sm:gap-3 border border-gray-200 hover:border-red-300 bg-white rounded-xl px-2 sm:px-3 py-1.5 transition'
@@ -184,14 +184,16 @@ export default function Navbar () {
                   </p>
                 </div>
               </button>
-            ) : (
-              <button
-                onClick={() => handleNavigate('/login')}
-                className='bg-red-600 hover:bg-red-700 active:scale-95 text-white px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold shadow-md shadow-red-100 transition-all'
-              >
-                Login
-              </button>
-            )}
+            ) 
+            //  (
+            //   <button
+            //     onClick={() => handleNavigate('/login')}
+            //     className='bg-red-600 hover:bg-red-700 active:scale-95 text-white px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold shadow-md shadow-red-100 transition-all'
+            //   >
+            //     Login
+            //   </button>
+            // )
+            }
             {!isInstalled && (
               <button
                 onClick={InstallApp}
