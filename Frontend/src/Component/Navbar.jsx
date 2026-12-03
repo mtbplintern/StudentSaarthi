@@ -39,14 +39,14 @@ export default function Navbar () {
 
         if (recruiterpage && requestuser.role?.toLowerCase() !== 'recruiter') {
           toast.error('You are not a recruiter')
-          navigate('/')
+          navigate('/login')
         }
       }
     } catch (error) {
       console.log(error)
 
       if (recruiterpage) {
-        navigate('/')
+        navigate('/login')
       }
       setLogin(false)
     }

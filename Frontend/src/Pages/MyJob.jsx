@@ -44,7 +44,7 @@ export default function MyJob () {
     } catch (error) {
       console.log(error)
       setLoading(false)
-      navigate('/')
+      navigate('/login')
       toast.error(error?.response?.data?.message || 'Something went wrong')
     }
   }

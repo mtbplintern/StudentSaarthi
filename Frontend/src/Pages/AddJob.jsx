@@ -41,7 +41,7 @@ export default function AddJob ({ dbjobdata, accessfor }) {
       }
     } catch (error) {
       console.log(error)
-      navigate('/')
+      navigate('/login')
 
       toast.error(error?.response?.data?.message || 'Something went wrong')
     }
