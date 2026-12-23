@@ -1,22 +1,26 @@
--- Active: 1793871667941@@mysql-6a060ad-mtbplintern-6bd0.c.aivencloud.com@17411@defaultdb
-CREATE Table Roles (
+-- Active: 1798009654742@@gateway01.ap-northeast-1.prod.aws.tidbcloud.com@4000@test
+
+
+CREATE Table if NOT exists Roles (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(50) UNIQUE NOT NULL
 )
+ 
 
+ 
 insert into roles (name) VALUES ("Recruiter"), ("Candidate")
 
-CREATE TABLE users (
+CREATE TABLE if NOT exists users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     roleid INT NOT NULL,
     name VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUEL,
+    email VARCHAR(100) NOT NULL UNIQUE,
     phone VARCHAR(10),
     password VARCHAR(255),
     FOREIGN KEY (roleid) REFERENCES roles (id)
 );
 
-CREATE TABLE jobtype (
+CREATE TABLE if NOT exists jobtype (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(150) NOT NULL UNIQUE
 );
@@ -31,7 +35,7 @@ VALUES ('Full Time'),
     ('Permanent'),
     ('Work From Home');
 
-CREATE TABLE jobs (
+CREATE TABLE if NOT exists jobs (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     job_title VARCHAR(255) NOT NULL,
@@ -56,7 +60,7 @@ CREATE TABLE jobs (
 
 select * FROM users
 
-CREATE TABLE job_dates (
+CREATE TABLE if NOT exists job_dates (
     id INT AUTO_INCREMENT PRIMARY KEY,
     job_id INT NOT NULL,
     date_title VARCHAR(100) NOT NULL,
@@ -64,7 +68,7 @@ CREATE TABLE job_dates (
     FOREIGN KEY (job_id) REFERENCES jobs (id)
 );
 
-CREATE TABLE job_vacancies (
+CREATE TABLE if NOT exists job_vacancies (
     id INT AUTO_INCREMENT PRIMARY KEY,
     job_id INT NOT NULL,
     post_name VARCHAR(150) NOT NULL,
@@ -76,7 +80,7 @@ CREATE TABLE job_vacancies (
     FOREIGN KEY (job_id) REFERENCES jobs (id)
 );
 
-CREATE TABLE pdf_documents (
+CREATE TABLE if NOT exists pdf_documents (
     id INT AUTO_INCREMENT PRIMARY KEY,
     job_id INT NOT NULL,
     title VARCHAR(255),
@@ -92,7 +96,7 @@ alter Table pdf_documents ADD COLUMN isdeleted BOOLEAN DEFAULT false
 
 select * FROM pdf_documents
 
-CREATE TABLE job_links (
+CREATE TABLE if NOT exists job_links (
     id INT AUTO_INCREMENT PRIMARY KEY,
     job_id INT NOT NULL,
     link_title VARCHAR(100),
@@ -100,7 +104,7 @@ CREATE TABLE job_links (
     FOREIGN KEY (job_id) REFERENCES jobs (id)
 );
 
-CREATE TABLE email_otps (
+CREATE TABLE if NOT exists email_otps (
     id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(255) NOT NULL,
     otp VARCHAR(255) NOT NULL,

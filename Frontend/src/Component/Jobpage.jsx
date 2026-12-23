@@ -137,6 +137,25 @@ export default function Jobpage ({
         <p className='flex-1 text-center mx-3     px-3 py-2 rounded-lg text-sm sm:text-xl font-bold tracking-wide'>
           {maindata?.organization || 'Organization'}
         </p>
+
+           {/* Share Button */}
+            <button
+            
+              onClick={() => {
+                navigator.share?.({
+                  title: `${maindata.title} job vaccency`,
+                  url: `${window.location.origin}/job-detail/${maindata.jobdataid}`
+                })
+              }}
+              className='p-2 sm:p-2.5 flex items-center justify-center
+      hover:bg-red-500    text-white
+        rounded-lg
+      transition-all duration-200'
+              title='Share Job'
+              aria-label='Share Job'
+            >
+              <IoIosShareAlt size={19} />
+            </button>
       </div>
 
       <Section title='Important Dates'>
@@ -370,7 +389,7 @@ export default function Jobpage ({
             </button>
 
             {/* Share Button */}
-            <button
+            {/* <button
               onClick={() => {
                 navigator.share?.({
                   title: `${maindata.title} job vaccency`,
@@ -385,7 +404,7 @@ export default function Jobpage ({
               aria-label='Share Job'
             >
               <IoIosShareAlt size={19} />
-            </button>
+            </button> */}
           </div>
         </Section>
       )}
@@ -456,8 +475,7 @@ export default function Jobpage ({
             <div className='bg-white border-b border-slate-200 px-5 py-4 flex items-center justify-between gap-4'>
               <div className='flex items-center gap-3 min-w-0'>
                 <div className='bg-red-50 text-red-600 p-3 rounded-xl font-bold'>
-                
-                  <FileText/>
+                  <FileText />
                 </div>
 
                 <div className='min-w-0'>
