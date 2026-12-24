@@ -32,7 +32,6 @@ export default function Jobdetail () {
       toast.error(error?.response?.data?.message || 'Something went wrong')
     }
   }
-
   useEffect(() => {
     GetJobDetail()
   }, [])
@@ -42,10 +41,29 @@ export default function Jobdetail () {
   ) : (
     <div className='flex justify-center items-center   bg-gray-50 min-h-[93vh]'>
       {Object.keys(Jobdata).length > 0 ? (
-        < >
-        {/* <JobPreview finaljobdata={Jobdata} accessby={'candidate'} /> */}
-        <Jobpage finaljobdata={Jobdata} accessby={'candidate'} />
-        </>
+        <div className=''>
+          {/* <JobPreview finaljobdata={Jobdata} accessby={'candidate'} /> */}
+          <Jobpage finaljobdata={Jobdata} accessby={'candidate'} />
+          <div className='mt-8 mb-6 bg-white border border-red-100 rounded-2xl p-5 sm:p-6 shadow-sm'>
+            <div className='flex flex-col sm:flex-row items-center justify-between gap-4'>
+              <div>
+                <h2 className='text-xl sm:text-2xl font-bold text-gray-900'>
+                  Explore More <span className='text-red-600'>Jobs</span>
+                </h2>
+                <p className='text-sm text-gray-500 mt-1'>
+                  Discover more opportunities and find your dream job.
+                </p>
+              </div>
+
+              <button
+                onClick={() => navigate('/')}
+                className='bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl font-semibold text-sm transition-all shadow-md shadow-red-100 whitespace-nowrap'
+              >
+                Explore More Jobs →
+              </button>
+            </div>
+          </div>
+        </div>
       ) : (
         <div className='fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4'>
           <div className='relative w-full max-w-5xl items-center  rounded-2xl shadow-xl overflow-hidden flex flex-col max-h-[90vh]     '>

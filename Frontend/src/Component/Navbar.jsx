@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { appfirstname, applastname, backendurl } from '../config'
 import toast from 'react-hot-toast'
@@ -15,6 +15,9 @@ export default function Navbar () {
   const [installPrompt, setInstallPrompt] = useState(null)
   const [isInstalled, setIsInstalled] = useState(false)
 
+  const clickCount = useRef(0)
+  const clickTimer = useRef(null)
+
   const recruiterRoutes = [
     '/add-jobs',
     '/my-jobs',
@@ -22,9 +25,10 @@ export default function Navbar () {
     '/profile',
     '/edit-job'
   ]
+  const Pathname = location.pathname
 
   const recruiterpage = recruiterRoutes.some(route =>
-    location.pathname.startsWith(route)
+    Pathname.startsWith(route)
   )
 
   const GetUserdata = async () => {
@@ -50,6 +54,26 @@ export default function Navbar () {
       }
       setLogin(false)
     }
+  }
+
+  const handleLogoClick = () => {
+    if (Pathname !== '/') return
+    clickCount.current += 1
+
+    clearTimeout(clickTimer.current)
+
+    if (clickCount.current >= 10) {
+      clickCount.current = 0
+      handleNavigate('/my-jobs')
+      return
+    }
+
+    handleNavigate('/')
+
+    // Reset count if user stops clicking for 2 seconds
+    clickTimer.current = setTimeout(() => {
+      clickCount.current = 0
+    }, 2000)
   }
 
   useEffect(() => {
@@ -86,7 +110,7 @@ export default function Navbar () {
 
   useEffect(() => {
     setMenuOpen(false)
-  }, [location.pathname])
+  }, [Pathname])
 
   const navItems = [
     ...(Userdata?.role?.toLowerCase() === 'recruiter'
@@ -98,7 +122,7 @@ export default function Navbar () {
       : [])
   ]
 
-  const isActive = path => location.pathname === path
+  const isActive = path => Pathname === path
 
   const handleNavigate = path => {
     navigate(path)
@@ -128,10 +152,7 @@ export default function Navbar () {
       <div className='max-w-7xl mx-auto px-4 sm:px-6 '>
         <div className=' py-1.5 flex items-center justify-between'>
           {/* Logo */}
-          <div
-            onClick={() => handleNavigate('/')}
-            className='cursor-pointer select-none'
-          >
+          <div onClick={handleLogoClick} className='cursor-pointer select-none'>
             <h1 className='text-2xl font-extrabold tracking-tight'>
               <span className='text-red-600'>{appfirstname}</span>
               <span className='text-gray-900'>{applastname}</span>
@@ -212,7 +233,7 @@ export default function Navbar () {
                   className='flex  items-center gap-2 rounded-full bg-linear-to-r from-red-600 to-rose-500 px-3 py-2 text-xs font-semibold text-white shadow-md transition hover:scale-105 active:scale-95 sm:px-4 sm:text-sm'
                 >
                   <Download size={20} />
-                 Install <span className='hidden lg:inline'>  App</span>
+                  Install <span className='hidden lg:inline'> App</span>
                 </button>
               )
             ) : (
